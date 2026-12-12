@@ -1,0 +1,6 @@
+{
+  "name": "FFBC Palmarès",
+  "description": "Analyse et palmarès des randos FFBC à partir de fichiers locaux ou distants : classement cyclistes, clubs, périodes du 1er novembre au 31 octobre et recoupements statistiques.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
