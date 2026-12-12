@@ -102,6 +102,29 @@ function isAutreFederationRecord(r: BrevetRecord): boolean {
   );
 }
 
+export function getFfbcStatusLabel(r: BrevetRecord): string {
+  if (r.isAffiliated === true) {
+    const raw = normFilterText(r.affiliatedRaw);
+    const clubNorm = normFilterText(r.club);
+    const isIndividualClub =
+      !clubNorm ||
+      clubNorm.includes('independant') ||
+      clubNorm.includes('sans club') ||
+      (clubNorm.includes('membre') && clubNorm.includes('individuel'));
+    if (isIndividualClub || (raw.includes('individuel') && !raw.includes('club'))) {
+      return 'FFBC - Individuel';
+    }
+    return 'FFBC - club';
+  }
+  if (isAutreFederationRecord(r)) {
+    return 'Autre Fédé';
+  }
+  if (r.isAffiliated === false) {
+    return 'Non Affiliés';
+  }
+  return 'Non précisé';
+}
+
 export function filterRecords(records: BrevetRecord[], criteria: FilterCriteria): BrevetRecord[] {
   return records.filter((r) => {
     if (criteria.periodMode === 'season' && criteria.selectedSeason !== null) {
@@ -117,33 +140,13 @@ export function filterRecords(records: BrevetRecord[], criteria: FilterCriteria)
     if (criteria.affiliation === 'ffbc_all' || criteria.affiliation === 'affiliated') {
       if (r.isAffiliated !== true) return false;
     } else if (criteria.affiliation === 'ffbc_club') {
-      if (r.isAffiliated !== true) return false;
-      const raw = normFilterText(r.affiliatedRaw);
-      const clubNorm = normFilterText(r.club);
-      const isIndividualClub =
-        !clubNorm ||
-        clubNorm.includes('independant') ||
-        clubNorm.includes('sans club') ||
-        (clubNorm.includes('membre') && clubNorm.includes('individuel'));
-      if (raw.includes('individuel') || isIndividualClub) return false;
+      if (getFfbcStatusLabel(r) !== 'FFBC - club') return false;
     } else if (criteria.affiliation === 'ffbc_individuel') {
-      if (r.isAffiliated !== true) return false;
-      const raw = normFilterText(r.affiliatedRaw);
-      const clubNorm = normFilterText(r.club);
-      const isIndividualClub =
-        !clubNorm ||
-        clubNorm.includes('independant') ||
-        clubNorm.includes('sans club') ||
-        (clubNorm.includes('membre') && clubNorm.includes('individuel'));
-      if (isIndividualClub) return true;
-      if (raw.includes('club')) return false;
-      if (!raw.includes('individuel')) {
-        return false;
-      }
+      if (getFfbcStatusLabel(r) !== 'FFBC - Individuel') return false;
     } else if (criteria.affiliation === 'autre_fede') {
-      if (!isAutreFederationRecord(r)) return false;
+      if (getFfbcStatusLabel(r) !== 'Autre Fédé') return false;
     } else if (criteria.affiliation === 'non_affilies' || criteria.affiliation === 'non_affiliated') {
-      if (r.isAffiliated !== false || isAutreFederationRecord(r)) return false;
+      if (getFfbcStatusLabel(r) !== 'Non Affiliés') return false;
     }
 
     if (criteria.gender !== 'all' && r.gender !== criteria.gender) return false;
@@ -602,11 +605,7 @@ function getAxisValue(r: BrevetRecord, axis: CrossTabAxis): string {
     case 'gender':
       return r.gender === 'F' ? 'Femmes (F)' : r.gender === 'H' ? 'Hommes (H)' : 'N/A';
     case 'affiliated':
-      return r.isAffiliated === true
-        ? 'Affilié FFBC'
-        : r.isAffiliated === false
-          ? 'Non affilié'
-          : 'Non précisé';
+      return getFfbcStatusLabel(r);
     case 'federationX':
       return r.federationX || 'Sans federation';
     case 'month':
@@ -672,6 +671,13 @@ export function computeCrossTab(
   );
 
   const GENDER_ORDER = ['Femmes (F)', 'Hommes (H)', 'N/A'];
+  const STATUS_FFBC_ORDER = [
+    'FFBC - club',
+    'FFBC - Individuel',
+    'Autre Fédé',
+    'Non Affiliés',
+    'Non précisé',
+  ];
 
   const sortLabels = (labels: string[], axis: CrossTabAxis, totalsMap: Record<string, number>): string[] => {
     if (axis === 'month') {
@@ -685,6 +691,13 @@ export function computeCrossTab(
       return labels.sort((a, b) => {
         const ia = GENDER_ORDER.indexOf(a);
         const ib = GENDER_ORDER.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+    }
+    if (axis === 'affiliated') {
+      return labels.sort((a, b) => {
+        const ia = STATUS_FFBC_ORDER.indexOf(a);
+        const ib = STATUS_FFBC_ORDER.indexOf(b);
         return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
       });
     }

@@ -19,7 +19,7 @@ const AXIS_OPTIONS: Array<{ id: CrossTabAxis; label: string }> = [
   { id: 'challenge', label: 'Challenge (Col K)' },
   { id: 'club', label: 'Club (Col U)' },
   { id: 'gender', label: 'Sexe (Col Q)' },
-  { id: 'affiliated', label: 'Affiliation FFBC (Col P)' },
+  { id: 'affiliated', label: 'Statut FFBC (Col P)' },
   { id: 'federationX', label: 'Fédération (Col X)' },
   { id: 'month', label: 'Mois (Col A)' },
 ];
@@ -40,7 +40,7 @@ const PRESETS: Array<{
   { label: 'Rando (H) × Province (F)', rowAxis: 'brevetType', colAxis: 'province', metric: 'count' },
   { label: 'Challenge (K) × Province (F)', rowAxis: 'challenge', colAxis: 'province', metric: 'count' },
   { label: 'Km · Challenge (K) × Rando (H)', rowAxis: 'challenge', colAxis: 'brevetType', metric: 'km' },
-  { label: 'Province (F) × Affiliation (P)', rowAxis: 'province', colAxis: 'affiliated', metric: 'count' },
+  { label: 'Province (F) × Statut FFBC (P)', rowAxis: 'province', colAxis: 'affiliated', metric: 'count' },
   { label: 'Rando (H) × Sexe (Q)', rowAxis: 'brevetType', colAxis: 'gender', metric: 'count' },
   { label: 'Club (U) × Challenge (K)', rowAxis: 'club', colAxis: 'challenge', metric: 'count' },
 ];
