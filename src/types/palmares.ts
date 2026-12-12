@@ -38,8 +38,8 @@ export interface LaureatConfig {
 }
 
 export const DEFAULT_LAUREAT_CONFIG: LaureatConfig = {
-  minRandosFfbc: 5,
-  minKm: 500,
+  minRandosFfbc: 20,
+  minKm: 1600,
 };
 
 export type PeriodMode = 'season' | 'year' | 'all' | 'custom';

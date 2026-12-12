@@ -501,12 +501,22 @@ export function extractBrevetRecords(
     const challenges = challengesRaw
       ? challengesRaw.split(/[,;/]+/).map((s) => s.trim()).filter(Boolean)
       : ['Aucun challenge'];
-    const affiliatedRaw = String(getCell(idx.affiliated) ?? '').trim();
+    let affiliatedRaw = String(getCell(idx.affiliated) ?? '').trim();
     let isAffiliated = parseAffiliation(affiliatedRaw);
     const genderRaw = String(getCell(idx.gender) ?? '').trim();
     const firstName = formatNameCase(String(getCell(idx.firstName) ?? ''));
     const lastName = formatNameCase(String(getCell(idx.lastName) ?? ''));
     const club = String(getCell(idx.club) ?? '').trim() || 'Indépendant / Sans club';
+    const clubNorm = normalizeIdentityPart(club);
+    const isIndividualMembersColU =
+      clubNorm === 'membres individuels' ||
+      clubNorm === 'membre individuel' ||
+      (clubNorm.includes('membre') && clubNorm.includes('individuel'));
+
+    if (isIndividualMembersColU && isAffiliated !== false) {
+      isAffiliated = true;
+      affiliatedRaw = 'FFBC - Individuel';
+    }
 
     const fedXRaw = String(getCell(idx.federationX) ?? '').trim();
     let federationX = fedXRaw;

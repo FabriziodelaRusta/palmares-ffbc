@@ -119,22 +119,26 @@ export function filterRecords(records: BrevetRecord[], criteria: FilterCriteria)
     } else if (criteria.affiliation === 'ffbc_club') {
       if (r.isAffiliated !== true) return false;
       const raw = normFilterText(r.affiliatedRaw);
-      if (raw.includes('individuel')) return false;
-      if (!raw.includes('club')) {
-        const clubNorm = normFilterText(r.club);
-        if (!clubNorm || clubNorm.includes('independant') || clubNorm.includes('sans club')) {
-          return false;
-        }
-      }
+      const clubNorm = normFilterText(r.club);
+      const isIndividualClub =
+        !clubNorm ||
+        clubNorm.includes('independant') ||
+        clubNorm.includes('sans club') ||
+        (clubNorm.includes('membre') && clubNorm.includes('individuel'));
+      if (raw.includes('individuel') || isIndividualClub) return false;
     } else if (criteria.affiliation === 'ffbc_individuel') {
       if (r.isAffiliated !== true) return false;
       const raw = normFilterText(r.affiliatedRaw);
+      const clubNorm = normFilterText(r.club);
+      const isIndividualClub =
+        !clubNorm ||
+        clubNorm.includes('independant') ||
+        clubNorm.includes('sans club') ||
+        (clubNorm.includes('membre') && clubNorm.includes('individuel'));
+      if (isIndividualClub) return true;
       if (raw.includes('club')) return false;
       if (!raw.includes('individuel')) {
-        const clubNorm = normFilterText(r.club);
-        if (clubNorm && !clubNorm.includes('independant') && !clubNorm.includes('sans club')) {
-          return false;
-        }
+        return false;
       }
     } else if (criteria.affiliation === 'autre_fede') {
       if (!isAutreFederationRecord(r)) return false;

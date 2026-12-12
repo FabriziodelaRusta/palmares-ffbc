@@ -58,7 +58,7 @@ import { RiderDrawer } from './components/RiderDrawer';
 type ActiveTab = 'overview' | 'riders' | 'clubs' | 'club_randos' | 'crosstab' | 'source';
 
 const STORAGE_MAPPING_KEY = 'ffbc_palmares_mapping_v1';
-const STORAGE_LAUREAT_KEY = 'ffbc_palmares_laureat_v1';
+const STORAGE_LAUREAT_KEY = 'ffbc_palmares_laureat_v2';
 const STORAGE_URLS_KEY = 'ffbc_palmares_recent_urls_v1';
 
 const TAB_LABELS: Record<ActiveTab, string> = {
