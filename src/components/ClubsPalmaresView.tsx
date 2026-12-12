@@ -50,11 +50,11 @@ const CLUB_COLUMNS: Record<string, ColumnDef<ClubStanding>> = {
     defaultDir: 'desc',
     getValue: (c) => c.avgKmPerMember,
   },
-  provinces: {
-    key: 'provinces',
-    label: 'Provinces',
-    defaultDir: 'asc',
-    getValue: (c) => c.provinces.join(', '),
+  avgKmPerParticipation: {
+    key: 'avgKmPerParticipation',
+    label: 'Moy. km / rando',
+    defaultDir: 'desc',
+    getValue: (c) => c.avgKmPerParticipation,
   },
 };
 
@@ -65,7 +65,7 @@ const CLUB_LABELS: Record<string, string> = {
   totalKm: 'Km totaux',
   totalElevation: 'D+ m',
   avgKmPerMember: 'Moy. km / cycliste',
-  provinces: 'Provinces',
+  avgKmPerParticipation: 'Moy. km / rando',
 };
 
 const INITIAL_CLUB_SORTS: SortRule[] = [
@@ -106,7 +106,7 @@ export function ClubsPalmaresView({
       'Km total',
       'D+ total (m)',
       'Moy. km / cycliste',
-      'Provinces',
+      'Moy. km / rando',
     ];
     const rows = sortedRows.map((c, i) => [
       i + 1,
@@ -117,7 +117,7 @@ export function ClubsPalmaresView({
       c.totalKm,
       c.totalElevation,
       c.avgKmPerMember,
-      c.provinces.join(', '),
+      c.avgKmPerParticipation,
     ]);
     return { headers, rows };
   };
@@ -236,11 +236,12 @@ export function ClubsPalmaresView({
                     onToggle={toggleSort}
                   />
                 </th>
-                <th className="px-4 py-3 whitespace-nowrap">
+                <th className="px-4 py-3 text-right whitespace-nowrap">
                   <SortHeaderButton
-                    colKey="provinces"
-                    label="Provinces (Col F)"
+                    colKey="avgKmPerParticipation"
+                    label="Moy. km / rando"
                     sorts={sorts}
+                    align="right"
                     onToggle={toggleSort}
                   />
                 </th>
@@ -284,8 +285,8 @@ export function ClubsPalmaresView({
                     <td className="px-4 py-2.5 text-right font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
                       {formatInt(c.avgKmPerMember)} km
                     </td>
-                    <td className="px-4 py-2.5 text-xs text-slate-600 whitespace-nowrap">
-                      {c.provinces.join(' · ') || '—'}
+                    <td className="px-4 py-2.5 text-right font-mono text-xs font-medium text-slate-800 tabular-nums whitespace-nowrap">
+                      {formatInt(c.avgKmPerParticipation)} km
                     </td>
                   </tr>
                 ))

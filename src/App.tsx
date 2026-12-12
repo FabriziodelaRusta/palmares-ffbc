@@ -382,6 +382,7 @@ export default function App() {
       'Km',
       'D+ (m)',
       'Moy. km/cycliste',
+      'Moy. km/rando',
     ];
     const clubRows = clubStandings.map((c, i) => [
       i + 1,
@@ -392,6 +393,7 @@ export default function App() {
       c.totalKm,
       c.totalElevation,
       c.avgKmPerMember,
+      c.avgKmPerParticipation,
     ]);
 
     const typeHeaders = ['Type de rando (Col H)', 'Randos', 'Participations', 'Km', 'D+ (m)', 'Cyclistes'];
