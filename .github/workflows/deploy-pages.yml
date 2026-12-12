@@ -33,9 +33,9 @@ jobs:
       - name: Installer les dépendances
         run: |
           if [ -f package-lock.json ]; then
-            npm ci
+            npm ci || npm install --legacy-peer-deps
           else
-            npm install
+            npm install || npm install --legacy-peer-deps
           fi
 
       - name: Compiler l'application
